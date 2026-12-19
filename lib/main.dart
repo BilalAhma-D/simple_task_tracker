@@ -12,7 +12,7 @@ class TaskTrackerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Simple Task Tracker',
       theme: ThemeData(
-        primarySwatch: Colors.indigo,
+        primarySwatch: Colors.teal,
         useMaterial3: true,
         appBarTheme: const AppBarTheme(
           centerTitle: true,
