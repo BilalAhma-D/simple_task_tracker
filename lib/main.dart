@@ -14,6 +14,10 @@ class TaskTrackerApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.indigo,
         useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          centerTitle: true,
+          elevation: 0,
+        ),
       ),
       home: const TaskListScreen(),
     );
@@ -114,10 +118,40 @@ class _TaskListScreenState extends State<TaskListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final doneCount = _tasks.where((task) => task.done).length;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('My Tasks')),
+      appBar: AppBar(
+        title: const Text('My Tasks'),
+        bottom: _tasks.isEmpty
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(28),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    '$doneCount of ${_tasks.length} done',
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ),
+              ),
+      ),
       body: _tasks.isEmpty
-          ? const Center(child: Text('No tasks yet. Tap + to add one.'))
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.checklist, size: 64, color: Colors.grey.shade400),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'No tasks yet',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text('Tap the + button below to add one'),
+                ],
+              ),
+            )
           : ListView.builder(
               itemCount: _tasks.length,
               itemBuilder: (context, index) {
