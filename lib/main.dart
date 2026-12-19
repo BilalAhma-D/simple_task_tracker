@@ -9,14 +9,27 @@ class TaskTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF2F4858),
+      brightness: Brightness.light,
+    );
+
     return MaterialApp(
       title: 'Simple Task Tracker',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.teal,
         useMaterial3: true,
+        colorScheme: colorScheme,
+        scaffoldBackgroundColor: const Color(0xFFEFF1F3),
         appBarTheme: const AppBarTheme(
           centerTitle: true,
           elevation: 0,
+          backgroundColor: Color(0xFFEFF1F3),
+          foregroundColor: Color(0xFF2B2E33),
+        ),
+        cardTheme: const CardThemeData(
+          elevation: 0,
+          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         ),
       ),
       home: const TaskListScreen(),
@@ -27,7 +40,7 @@ class TaskTrackerApp extends StatelessWidget {
 class Task {
   Task({required this.title, this.done = false});
 
-  final String title;
+  String title;
   bool done;
 }
 
@@ -110,6 +123,42 @@ class _TaskListScreenState extends State<TaskListScreen> {
     );
   }
 
+  void _showEditTaskDialog(int index) {
+    final editController = TextEditingController(text: _tasks[index].title);
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Edit Task'),
+          content: TextField(
+            controller: editController,
+            autofocus: true,
+            decoration: const InputDecoration(hintText: 'Update the task title'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final newTitle = editController.text.trim();
+                if (newTitle.isNotEmpty) {
+                  setState(() {
+                    _tasks[index].title = newTitle;
+                  });
+                }
+                Navigator.pop(context);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -119,6 +168,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
   @override
   Widget build(BuildContext context) {
     final doneCount = _tasks.where((task) => task.done).length;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -131,7 +181,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
                     '$doneCount of ${_tasks.length} done',
-                    style: const TextStyle(fontSize: 14),
+                    style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
                   ),
                 ),
               ),
@@ -141,7 +191,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.checklist, size: 64, color: Colors.grey.shade400),
+                  Icon(Icons.checklist, size: 64, color: colorScheme.primary.withValues(alpha: 0.4)),
                   const SizedBox(height: 12),
                   const Text(
                     'No tasks yet',
@@ -153,23 +203,50 @@ class _TaskListScreenState extends State<TaskListScreen> {
               ),
             )
           : ListView.builder(
+              padding: const EdgeInsets.only(top: 8, bottom: 80),
               itemCount: _tasks.length,
               itemBuilder: (context, index) {
                 final task = _tasks[index];
-                return ListTile(
-                  leading: Checkbox(
-                    value: task.done,
-                    onChanged: (_) => _toggleTask(index),
+                return Card(
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.4)),
                   ),
-                  title: Text(
-                    task.title,
-                    style: task.done
-                        ? const TextStyle(decoration: TextDecoration.lineThrough)
-                        : null,
-                  ),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _deleteTask(index),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          tooltip: task.done ? 'Mark as not done' : 'Mark as done',
+                          icon: Icon(
+                            task.done ? Icons.check_circle : Icons.radio_button_unchecked,
+                            color: task.done ? colorScheme.primary : colorScheme.outline,
+                          ),
+                          onPressed: () => _toggleTask(index),
+                        ),
+                        Expanded(
+                          child: Text(
+                            task.title,
+                            style: TextStyle(
+                              fontSize: 16,
+                              decoration: task.done ? TextDecoration.lineThrough : null,
+                              color: task.done ? colorScheme.outline : const Color(0xFF2B2E33),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Edit',
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => _showEditTaskDialog(index),
+                        ),
+                        IconButton(
+                          tooltip: 'Delete',
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () => _deleteTask(index),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
