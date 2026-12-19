@@ -1,17 +1,37 @@
-# simple_task_tracker
+# Simple Task Tracker
 
-A new Flutter project.
+A small Flutter app for keeping track of everyday to-dos. Add a task, mark it
+done, delete it when you're finished with it — nothing more, nothing less.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Add new tasks through a simple dialog
+- Mark tasks as complete (shows a strikethrough) with a tap on the checkbox
+- Delete tasks, with an "Undo" option in case you tap the wrong one
+- Live progress counter ("x of y done") in the app bar
+- Friendly empty state when there are no tasks yet
 
-A few resources to get you started if this is your first Flutter project:
+## Screenshots
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+<!-- Add 2-3 screenshots of the app here, for example: -->
+<!-- ![Task list](screenshots/task_list.png) -->
+<!-- ![Adding a task](screenshots/add_task.png) -->
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to run
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Live demo
+
+Web build hosted on GitHub Pages: <!-- add live link here -->
+
+## Download
+
+Android APK (release build): <!-- add release/APK link here -->
+
+## Author
+
+Bilal Ahmad — Roll No. 2504651
