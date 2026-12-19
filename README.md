@@ -1,37 +1,46 @@
 # Simple Task Tracker
 
-A small Flutter app for keeping track of everyday to-dos. Add a task, mark it
-done, delete it when you're finished with it — nothing more, nothing less.
+A simple Flutter task tracker for creating, editing, completing, and deleting tasks. The app includes an empty state, task progress counter, delete undo action, and Material 3 styling.
+
+**Repository:** [BilalAhma-D/simple_task_tracker](https://github.com/BilalAhma-D/simple_task_tracker)
 
 ## Features
 
-- Add new tasks through a simple dialog
-- Mark tasks as complete (shows a strikethrough) with a tap on the checkbox
-- Delete tasks, with an "Undo" option in case you tap the wrong one
-- Live progress counter ("x of y done") in the app bar
-- Friendly empty state when there are no tasks yet
+- Add tasks with a text dialog
+- Edit existing task titles
+- Mark tasks as complete or incomplete
+- Delete tasks with an Undo snackbar
+- View completed-task progress
+- Friendly empty state when there are no tasks
+- Responsive Material 3 interface
 
-## Screenshots
+## Requirements
 
-<!-- Add 2-3 screenshots of the app here, for example: -->
-<!-- ![Task list](screenshots/task_list.png) -->
-<!-- ![Adding a task](screenshots/add_task.png) -->
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- Android, web, Windows, macOS, or Linux support from your Flutter installation
 
-## How to run
+## Run the App
 
 ```bash
+git clone https://github.com/BilalAhma-D/simple_task_tracker.git
+cd simple_task_tracker
 flutter pub get
 flutter run
 ```
 
-## Live demo
+## Run Tests
 
-Web build hosted on GitHub Pages: <!-- add live link here -->
+```bash
+flutter test
+```
 
-## Download
+## Useful Links
 
-Android APK (release build): <!-- add release/APK link here -->
+- [GitHub repository](https://github.com/BilalAhma-D/simple_task_tracker)
+- [Flutter documentation](https://docs.flutter.dev/)
+- [Flutter installation guide](https://docs.flutter.dev/get-started/install)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
 
 ## Author
 
-Bilal Ahmad — Roll No. 2504651
+[Bilal Ahmad](https://github.com/BilalAhma-D) - Roll No. 2504651
