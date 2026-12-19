@@ -21,9 +21,10 @@ class TaskTrackerApp extends StatelessWidget {
 }
 
 class Task {
-  Task({required this.title});
+  Task({required this.title, this.done = false});
 
   final String title;
+  bool done;
 }
 
 class TaskListScreen extends StatefulWidget {
@@ -43,6 +44,33 @@ class _TaskListScreenState extends State<TaskListScreen> {
       _tasks.add(Task(title: title.trim()));
     });
     _controller.clear();
+  }
+
+  void _toggleTask(int index) {
+    setState(() {
+      _tasks[index].done = !_tasks[index].done;
+    });
+  }
+
+  void _deleteTask(int index) {
+    final removed = _tasks[index];
+    setState(() {
+      _tasks.removeAt(index);
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Deleted "${removed.title}"'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            setState(() {
+              _tasks.insert(index, removed);
+            });
+          },
+        ),
+      ),
+    );
   }
 
   void _showAddTaskDialog() {
@@ -95,7 +123,20 @@ class _TaskListScreenState extends State<TaskListScreen> {
               itemBuilder: (context, index) {
                 final task = _tasks[index];
                 return ListTile(
-                  title: Text(task.title),
+                  leading: Checkbox(
+                    value: task.done,
+                    onChanged: (_) => _toggleTask(index),
+                  ),
+                  title: Text(
+                    task.title,
+                    style: task.done
+                        ? const TextStyle(decoration: TextDecoration.lineThrough)
+                        : null,
+                  ),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => _deleteTask(index),
+                  ),
                 );
               },
             ),
